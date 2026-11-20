@@ -1,0 +1,56 @@
+# ========== Python 缓存文件 ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ========== 虚拟环境 ==========
+venv/
+.venv/
+env/
+ENV/
+
+# ========== 临时文件 / 系统文件 ==========
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ========== 敏感配置（密码 / 密钥）==========
+.env
+.env.*
+*.secret.*
+config/secrets.yaml
+config/secrets.json
+db_password.txt
+
+# ========== 大型数据文件 ==========
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/test/*
+!data/test/.gitkeep
+
+# ========== 日志文件 ==========
+logs/
+*.log
+
+# ========== 编辑器 / IDE ==========
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# ========== 测试 / 覆盖率报告 ==========
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ========== 打包产物 ==========
+build/
+dist/
+*.egg-info/
