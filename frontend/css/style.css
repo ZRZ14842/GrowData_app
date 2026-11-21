@@ -9,26 +9,26 @@
 
 /* ---------- 0. Design tokens（设计令牌 · 可复用） ---------- */
 :root {
-    /* 中性色阶：石墨灰（暖调，来自温室工作台的纸与土） */
-    --color-page: #fafafa;        /* 页面底 */
-    --color-surface: #ffffff;     /* 卡片/面板 */
-    --color-raised: #f4f4f5;      /* 悬浮/激活/图表底 */
-    --color-line: rgba(23, 23, 23, 0.08);  /* 发丝线：文字色 8% */
+    /* 中性色阶：深灰绿（夜间温室的仪器台面，低饱和，不读成纯绿） */
+    --color-page: #111613;        /* 页面底 · 最深的灰绿 */
+    --color-surface: #1a201c;     /* 卡片/面板 · 亮一档 */
+    --color-raised: #242b26;      /* 悬浮/激活/图表底 · 再亮一档 */
+    --color-line: rgba(240, 243, 239, 0.09);  /* 发丝线：主文字色 9% */
 
-    /* 文字三角色 */
-    --text-primary: #171717;
-    --text-secondary: #525252;
-    --text-muted: #737373;
+    /* 文字三角色：主文字接近白，在深底上突出 */
+    --text-primary: #f0f3ef;
+    --text-secondary: #a9b2aa;
+    --text-muted: #818b83;
 
-    /* 唯一强调色：青绿（仪表读数、激活态、关键数字） */
-    --accent: #0f766e;
-    --accent-soft: #e6f2f0;       /* 激活导航的浅底 */
-    --accent-on: #ffffff;         /* accent 上的文字（对比达标） */
+    /* 唯一强调色：亮青绿（深底上的读数、激活态、关键数字） */
+    --accent: #5bbfae;
+    --accent-soft: rgba(91, 191, 174, 0.13);  /* 激活导航底 */
+    --accent-on: #111613;         /* accent 上的文字（深色） */
 
     /* 生长阶段 signature 状态点 */
-    --stage-sprout: #8a8f85;      /* 发芽 · 灰绿 */
-    --stage-flower: #c2a24a;      /* 开花 · 麦黄 */
-    --stage-fruit: #0f766e;       /* 结果 · accent */
+    --stage-sprout: #8a958c;      /* 发芽 · 灰绿 */
+    --stage-flower: #c9a84e;      /* 开花 · 麦黄 */
+    --stage-fruit: #5bbfae;       /* 结果 · accent */
 
     /* 字体：界面用无衬线，数字用等宽 */
     --font-ui: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
@@ -159,7 +159,7 @@ body {
     border: 1px solid var(--color-line);
     border-radius: var(--r-card);
     padding: var(--sp-5);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);  /* 浅色主题下的小阴影 */
+    /* 深色主题：靠明度台阶 + 发丝线分层，不用阴影 */
     display: flex;
     flex-direction: column;
     gap: var(--sp-3);
@@ -210,7 +210,6 @@ body {
     border: 1px solid var(--color-line);
     border-radius: var(--r-panel);
     padding: var(--sp-5);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .panel-title {
