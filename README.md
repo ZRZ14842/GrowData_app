@@ -50,6 +50,7 @@ GrowData/
 - [x] 项目初始化：目录结构、`.gitignore`、Git 仓库与首次提交
 - [x] 项目文档：需求说明、数据库设计、数据来源
 - [x] 第一阶段 Day2：仪表盘页面（HTML 骨架 + CSS Grid 布局 + JS 静态数据填充）
+- [x] UI 美化：unslop 抛光 + 设计令牌（`docs/design_system.md`）
 - [ ] 第一阶段剩余（Day 1/3/4）：页面结构确认、表格筛选、ECharts 接入
 - [ ] 第二阶段（Day 5～8）：MySQL 建表、Flask 连接、查询与增删改
 - [ ] 第三阶段（Day 9～12）：批次管理、关联、筛选分页、CSV 导入
