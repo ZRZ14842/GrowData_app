@@ -30,6 +30,11 @@
     --stage-flower: #c9a84e;      /* 开花 · 麦黄 */
     --stage-fruit: #5bbfae;       /* 结果 · accent */
 
+    /* 趋势语义色：折线按相邻变化的正负着色（绿升 / 黄平 / 红降） */
+    --trend-up: #5bbfae;          /* 上升 · 与 accent 同源 */
+    --trend-flat: #c9a84e;        /* 持平 · 与麦黄同源 */
+    --trend-down: #d9725f;        /* 下降 · 暖赤陶红，压过深底但不刺眼 */
+
     /* 字体：界面用无衬线，数字用等宽 */
     --font-ui: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
     --font-num: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
@@ -219,47 +224,37 @@ body {
     color: var(--text-primary);
 }
 
-/* 图表占位：去掉"开发注释"感，改成真实的静默占位 */
-.chart-placeholder {
-    height: 320px;
-    background: var(--color-raised);
-    border: 1px solid var(--color-line);
-    border-radius: var(--r-control);  /* 内半径 = 16 - 20 → 取 8 */
+/* 图表画布：ECharts 会把 SVG/Canvas 渲染进这个容器 */
+.chart-canvas {
+    height: 300px;
+    width: 100%;
+}
+
+/* 趋势图例：说明三种颜色语义，色块复用同一批趋势令牌 */
+.chart-legend {
     display: flex;
-    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--sp-4);
+    margin-top: var(--sp-2);
+}
+
+.legend-item {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: var(--sp-3);
-    text-align: center;
-}
-
-.chart-placeholder .placeholder-mark {
-    width: 32px;
-    height: 32px;
-    border: 1.5px solid var(--text-muted);
-    border-radius: var(--r-control);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.chart-placeholder .placeholder-mark svg {
-    width: 18px;
-    height: 18px;
-    stroke: var(--text-muted);
-}
-
-.chart-placeholder .placeholder-title {
-    font-size: var(--fs-body);
-    color: var(--text-secondary);
-}
-
-.chart-placeholder .placeholder-meta {
-    font-family: var(--font-num);
+    gap: var(--sp-2);
     font-size: var(--fs-micro);
     color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
 }
+
+.legend-swatch {
+    width: 12px;
+    height: 3px;
+    border-radius: 2px;   /* 圆润，呼应折线端点 */
+}
+
+.legend-swatch.up    { background: var(--trend-up); }
+.legend-swatch.flat  { background: var(--trend-flat); }
+.legend-swatch.down  { background: var(--trend-down); }
 
 /* ---------- 6. 近期记录表 ---------- */
 .records-table {
