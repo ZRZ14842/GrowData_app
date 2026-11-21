@@ -16,7 +16,7 @@ const dashboardData = {
         { date: "11-17", height: 59, leaves: 14, stage: "结果期" },
         { date: "11-16", height: 57, leaves: 13, stage: "开花期" },
         { date: "11-15", height: 54, leaves: 13, stage: "开花期" },
-        { date: "11-14", height: 52, leaves: 12, stage: "开花期" }
+        { date: "11-14", height: 52, leaves: 12, stage: "发芽期" }
     ]
 };
 
@@ -24,7 +24,8 @@ const dashboardData = {
 // document.getElementById() 按 id 找到 HTML 元素，textContent 改它的文字
 document.getElementById("kpi-batches").textContent = dashboardData.batches;
 document.getElementById("kpi-records").textContent = dashboardData.records;
-document.getElementById("kpi-temp").textContent = dashboardData.avgTemp;
+// toFixed(1) 统一数字格式：温度始终保留一位小数，和其他卡片对齐
+document.getElementById("kpi-temp").textContent = dashboardData.avgTemp.toFixed(1);
 document.getElementById("kpi-humidity").textContent = dashboardData.avgHumidity;
 
 // ---------- 3. 填入近期记录表格 ----------
@@ -36,10 +37,10 @@ const tbody = document.getElementById("records-body");
 tbody.innerHTML = dashboardData.recentRecords
     .map(function (record) {
         return `<tr>
-            <td>${record.date}</td>
-            <td>${record.height} cm</td>
-            <td>${record.leaves}</td>
-            <td>${record.stage}</td>
+            <td class="col-date">${record.date}</td>
+            <td class="col-num">${record.height}</td>
+            <td class="col-num">${record.leaves}</td>
+            <td><span class="stage" data-stage="${record.stage}">${record.stage}</span></td>
         </tr>`;
     })
     .join("");   // join("") 把数组里的字符串拼成一整段 HTML

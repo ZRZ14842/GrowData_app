@@ -54,3 +54,6 @@ htmlcov/
 build/
 dist/
 *.egg-info/
+
+# ========== unslop 审计过程截图（非项目文件）==========
+unslop/

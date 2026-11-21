@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GrowData · 数据总览</title>
+    <title>数据总览 · GrowData</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,44 +22,59 @@
     <!-- ========== 主内容区 ========== -->
     <main class="main">
 
-        <!-- 页面标题 -->
         <div class="page-heading">
             <h1>数据总览</h1>
-            <p>番茄温室生长情况一屏掌握</p>
+            <p>番茄温室生长情况，按批次汇总</p>
         </div>
 
-        <!-- 四个指标卡片 -->
+        <!-- 四个指标卡片：数字 + 同行单位 -->
         <section class="kpi-grid">
             <article class="kpi-card">
                 <span class="kpi-label">当前批次</span>
-                <strong class="kpi-value" id="kpi-batches">--</strong>
-                <span class="kpi-unit">个</span>
+                <span class="kpi-figure">
+                    <strong class="kpi-value" id="kpi-batches">--</strong>
+                    <span class="kpi-unit">个</span>
+                </span>
             </article>
             <article class="kpi-card">
                 <span class="kpi-label">近期记录</span>
-                <strong class="kpi-value" id="kpi-records">--</strong>
-                <span class="kpi-unit">条</span>
+                <span class="kpi-figure">
+                    <strong class="kpi-value" id="kpi-records">--</strong>
+                    <span class="kpi-unit">条</span>
+                </span>
             </article>
             <article class="kpi-card">
                 <span class="kpi-label">平均温度</span>
-                <strong class="kpi-value" id="kpi-temp">--</strong>
-                <span class="kpi-unit">℃</span>
+                <span class="kpi-figure">
+                    <strong class="kpi-value is-key" id="kpi-temp">--</strong>
+                    <span class="kpi-unit">℃</span>
+                </span>
             </article>
             <article class="kpi-card">
                 <span class="kpi-label">平均湿度</span>
-                <strong class="kpi-value" id="kpi-humidity">--</strong>
-                <span class="kpi-unit">%</span>
+                <span class="kpi-figure">
+                    <strong class="kpi-value" id="kpi-humidity">--</strong>
+                    <span class="kpi-unit">%</span>
+                </span>
             </article>
         </section>
 
         <!-- 两个内容面板 -->
         <section class="panel-grid">
 
-            <!-- 生长趋势图（Day4 接入 ECharts，现在先占位） -->
+            <!-- 生长趋势：Day4 接入 ECharts，当前为静默占位 -->
             <article class="panel chart-panel">
-                <h2 class="panel-title">生长趋势 · 株高 vs 日期</h2>
+                <h2 class="panel-title">生长趋势 · 株高按日期</h2>
                 <div class="chart-placeholder" id="growth-chart">
-                    图表区域（Day4 接入 ECharts）
+                    <span class="placeholder-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3v18h18"></path>
+                            <path d="M7 15l4-4 3 3 5-6"></path>
+                        </svg>
+                    </span>
+                    <span class="placeholder-title">生长趋势图</span>
+                    <span class="placeholder-meta">接入图表后显示每日株高变化</span>
                 </div>
             </article>
 
@@ -72,7 +87,7 @@
                             <th>日期</th>
                             <th>株高</th>
                             <th>叶片</th>
-                            <th>阶段</th>
+                            <th>生长阶段</th>
                         </tr>
                     </thead>
                     <tbody id="records-body">
