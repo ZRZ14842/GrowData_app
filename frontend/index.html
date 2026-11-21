@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrowData · 数据总览</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ========== 顶部导航 ========== -->
+    <header class="topbar">
+        <div class="brand">GrowData</div>
+        <nav class="nav">
+            <a href="#" class="nav-link active">数据总览</a>
+            <a href="#" class="nav-link">生长记录</a>
+            <a href="#" class="nav-link">批次管理</a>
+            <a href="#" class="nav-link">数据分析</a>
+        </nav>
+    </header>
+
+    <!-- ========== 主内容区 ========== -->
+    <main class="main">
+
+        <!-- 页面标题 -->
+        <div class="page-heading">
+            <h1>数据总览</h1>
+            <p>番茄温室生长情况一屏掌握</p>
+        </div>
+
+        <!-- 四个指标卡片 -->
+        <section class="kpi-grid">
+            <article class="kpi-card">
+                <span class="kpi-label">当前批次</span>
+                <strong class="kpi-value" id="kpi-batches">--</strong>
+                <span class="kpi-unit">个</span>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-label">近期记录</span>
+                <strong class="kpi-value" id="kpi-records">--</strong>
+                <span class="kpi-unit">条</span>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-label">平均温度</span>
+                <strong class="kpi-value" id="kpi-temp">--</strong>
+                <span class="kpi-unit">℃</span>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-label">平均湿度</span>
+                <strong class="kpi-value" id="kpi-humidity">--</strong>
+                <span class="kpi-unit">%</span>
+            </article>
+        </section>
+
+        <!-- 两个内容面板 -->
+        <section class="panel-grid">
+
+            <!-- 生长趋势图（Day4 接入 ECharts，现在先占位） -->
+            <article class="panel chart-panel">
+                <h2 class="panel-title">生长趋势 · 株高 vs 日期</h2>
+                <div class="chart-placeholder" id="growth-chart">
+                    图表区域（Day4 接入 ECharts）
+                </div>
+            </article>
+
+            <!-- 近期记录表格 -->
+            <article class="panel records-panel">
+                <h2 class="panel-title">近期记录</h2>
+                <table class="records-table">
+                    <thead>
+                        <tr>
+                            <th>日期</th>
+                            <th>株高</th>
+                            <th>叶片</th>
+                            <th>阶段</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-body">
+                        <!-- JS 会在这里动态填入行 -->
+                    </tbody>
+                </table>
+            </article>
+
+        </section>
+
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

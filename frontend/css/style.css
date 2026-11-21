@@ -1,0 +1,181 @@
+/* ============================================================
+   GrowData 仪表盘样式
+   Day2：只做布局与视觉，数据由 dashboard.js 填入
+   ============================================================ */
+
+/* ---------- 1. 全局重置与基础设置 ---------- */
+/* box-sizing: border-box 让元素的 padding/border 算进宽度里，布局更好算 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: #f5f6f4;          /* 页面浅灰绿底色 */
+    color: #1f2a24;               /* 正文深墨绿 */
+    line-height: 1.5;
+}
+
+/* ---------- 2. 顶部导航 ---------- */
+.topbar {
+    display: flex;                /* Flexbox：让品牌和导航横向排列 */
+    align-items: center;          /* 垂直居中 */
+    justify-content: space-between; /* 两端对齐：品牌靠左、导航靠右 */
+    background: #ffffff;
+    padding: 0 32px;
+    height: 64px;
+    border-bottom: 1px solid #e3e8e3;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2f6b4f;               /* 农业绿 */
+}
+
+.nav {
+    display: flex;
+    gap: 8px;                     /* 导航项之间的间距 */
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #5b6b60;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+.nav-link:hover {
+    background: #f0f4f0;
+}
+
+.nav-link.active {               /* 当前所在页高亮 */
+    background: #e6f0e9;
+    color: #2f6b4f;
+    font-weight: 600;
+}
+
+/* ---------- 3. 主内容区 ---------- */
+.main {
+    max-width: 1200px;            /* 内容不无限拉宽 */
+    margin: 0 auto;               /* 水平居中 */
+    padding: 32px;
+}
+
+.page-heading {
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    font-size: 26px;
+    color: #1f2a24;
+    margin-bottom: 4px;
+}
+
+.page-heading p {
+    color: #7a887e;
+    font-size: 14px;
+}
+
+/* ---------- 4. 指标卡片网格（4 列）---------- */
+/* CSS Grid：把容器切成网格，repeat(4, 1fr) 表示 4 列等宽 */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;                    /* 网格间距 */
+    margin-bottom: 24px;
+}
+
+.kpi-card {
+    background: #ffffff;
+    border: 1px solid #e3e8e3;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;       /* 卡片内元素纵向排列 */
+    gap: 8px;
+}
+
+.kpi-label {
+    font-size: 13px;
+    color: #7a887e;
+}
+
+.kpi-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1f2a24;
+    line-height: 1;
+}
+
+.kpi-unit {
+    font-size: 12px;
+    color: #7a887e;
+}
+
+/* ---------- 5. 双面板网格（左图表 + 右表格）---------- */
+.panel-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr; /* 左面板占 1.6 份，右面板占 1 份 */
+    gap: 16px;
+}
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #e3e8e3;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1f2a24;
+}
+
+/* 图表占位区（Day4 这里会换成真正的 ECharts 图表） */
+.chart-placeholder {
+    height: 300px;
+    background: #f7f9f7;
+    border: 1px dashed #c9d4cb;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9aa89d;
+    font-size: 14px;
+}
+
+/* ---------- 6. 近期记录表格 ---------- */
+.records-table {
+    width: 100%;
+    border-collapse: collapse;    /* 合并表格边框 */
+    font-size: 13px;
+}
+
+.records-table th,
+.records-table td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #eef1ee;
+}
+
+.records-table th {
+    color: #7a887e;
+    font-weight: 600;
+}
+
+/* ---------- 7. 响应式：窄屏时自动改布局 ---------- */
+/* 媒体查询：屏幕小于 900px 时，卡片变 2 列、面板变 1 列 */
+@media (max-width: 900px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .panel-grid {
+        grid-template-columns: 1fr;
+    }
+}
