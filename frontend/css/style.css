@@ -203,10 +203,10 @@ body {
     font-weight: 400;
 }
 
-/* ---------- 5. 双面板 ---------- */
+/* ---------- 5. 内容面板（Day3 改为上下堆叠，给筛选栏留横向空间） ---------- */
 .panel-grid {
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
+    grid-template-columns: 1fr;
     gap: var(--sp-4);
 }
 
@@ -256,7 +256,116 @@ body {
 .legend-swatch.flat  { background: var(--trend-flat); }
 .legend-swatch.down  { background: var(--trend-down); }
 
-/* ---------- 6. 近期记录表 ---------- */
+/* ---------- 6. 筛选栏（Day3） ---------- */
+/* panel-head：标题与"模拟数据"徽章同一行 */
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--sp-4);
+}
+
+.panel-head .panel-title {
+    margin-bottom: 0;
+}
+
+/* 模拟数据标识：数据契约要求明确标注，用次要文字 + 发丝边框，克制的提示 */
+.data-badge {
+    font-size: var(--fs-micro);
+    color: var(--text-muted);
+    border: 1px solid var(--color-line);
+    border-radius: var(--r-control);
+    padding: var(--sp-1) var(--sp-2);
+    letter-spacing: 0.02em;
+}
+
+/* 筛选栏：flex 横排，窄屏自动换行；间距全在 4px 网格上 */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--sp-3);
+    padding-bottom: var(--sp-4);
+    margin-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--color-line);
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+}
+
+.filter-field > span {
+    font-size: var(--fs-micro);
+    color: var(--text-muted);
+}
+
+/* 控件统一高度与配色：深底、发丝边、聚焦时 accent 边框 */
+.filter-field select,
+.filter-field input {
+    height: 36px;
+    padding: 0 var(--sp-3);
+    font-family: var(--font-ui);
+    font-size: var(--fs-label);
+    color: var(--text-primary);
+    background: var(--color-raised);
+    border: 1px solid var(--color-line);
+    border-radius: var(--r-control);
+    outline: none;
+    transition: border-color var(--dur-quick) var(--ease);
+}
+
+.filter-field input {
+    width: 150px;
+    font-variant-numeric: tabular-nums;
+}
+
+.filter-field select:focus,
+.filter-field input:focus {
+    border-color: var(--accent);
+}
+
+/* date 控件在深色主题下的日历图标要可见 */
+.filter-field input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.7);
+    cursor: pointer;
+}
+
+/* 重置按钮：ghost 风格，hover 才浮起 */
+.btn-reset {
+    height: 36px;
+    padding: 0 var(--sp-4);
+    font-family: var(--font-ui);
+    font-size: var(--fs-label);
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--color-line);
+    border-radius: var(--r-control);
+    cursor: pointer;
+    transition: background-color var(--dur-quick) var(--ease),
+                color var(--dur-quick) var(--ease);
+}
+
+.btn-reset:hover {
+    background: var(--color-raised);
+    color: var(--text-primary);
+}
+
+/* 结果计数：等宽数字，次要文字 */
+.result-count {
+    font-size: var(--fs-micro);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: var(--sp-2);
+}
+
+/* 表格横向滚动：窄屏不挤列 */
+.table-wrap {
+    overflow-x: auto;
+}
+
+/* ---------- 7. 生长记录表 ---------- */
 .records-table {
     width: 100%;
     border-collapse: collapse;
@@ -288,6 +397,19 @@ body {
     color: var(--text-secondary);
 }
 
+/* 备注列：次要文字，允许长文本，不做等宽 */
+.records-table td.col-note {
+    color: var(--text-muted);
+    min-width: 180px;
+}
+
+/* 空状态：筛选无结果时的一行提示 */
+.records-table td.empty-row {
+    text-align: center;
+    color: var(--text-muted);
+    padding: var(--sp-8) var(--sp-2);
+}
+
 /* signature：生长阶段状态点（发芽→开花→结果） */
 .stage {
     display: inline-flex;
@@ -309,12 +431,15 @@ body {
 .stage[data-stage="开花期"]::before { background: var(--stage-flower); }
 .stage[data-stage="结果期"]::before { background: var(--stage-fruit); }
 
-/* ---------- 7. 响应式 ---------- */
+/* ---------- 8. 响应式 ---------- */
 @media (max-width: 900px) {
     .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-    .panel-grid {
-        grid-template-columns: 1fr;
+    .filter-field input {
+        width: 100%;
+    }
+    .filter-field {
+        flex: 1 1 140px;
     }
 }

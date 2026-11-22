@@ -37,16 +37,16 @@
                 </span>
             </article>
             <article class="kpi-card">
-                <span class="kpi-label">近期记录</span>
+                <span class="kpi-label">当前显示</span>
                 <span class="kpi-figure">
-                    <strong class="kpi-value" id="kpi-records">--</strong>
-                    <span class="kpi-unit">条</span>
+                    <strong class="kpi-value is-key" id="kpi-records">--</strong>
+                    <span class="kpi-unit">/ <span id="kpi-total">0</span> 条</span>
                 </span>
             </article>
             <article class="kpi-card">
                 <span class="kpi-label">平均温度</span>
                 <span class="kpi-figure">
-                    <strong class="kpi-value is-key" id="kpi-temp">--</strong>
+                    <strong class="kpi-value" id="kpi-temp">--</strong>
                     <span class="kpi-unit">℃</span>
                 </span>
             </article>
@@ -59,10 +59,10 @@
             </article>
         </section>
 
-        <!-- 两个内容面板 -->
+        <!-- 两个内容面板：上下堆叠，给筛选栏留出横向空间 -->
         <section class="panel-grid">
 
-            <!-- 生长趋势：Day4 接入 ECharts -->
+            <!-- 生长趋势：Day4 接入 ECharts，数据与表格共用 data.js -->
             <article class="panel chart-panel">
                 <h2 class="panel-title">生长趋势 · 株高按日期</h2>
                 <div class="chart-canvas" id="growth-chart" role="img" aria-label="番茄株高随日期变化的趋势折线图"></div>
@@ -73,29 +73,65 @@
                 </div>
             </article>
 
-            <!-- 近期记录表格 -->
+            <!-- 生长记录表格 + 筛选（Day3） -->
             <article class="panel records-panel">
-                <h2 class="panel-title">近期记录</h2>
-                <table class="records-table">
-                    <thead>
-                        <tr>
-                            <th>日期</th>
-                            <th>株高</th>
-                            <th>叶片</th>
-                            <th>生长阶段</th>
-                        </tr>
-                    </thead>
-                    <tbody id="records-body">
-                        <!-- JS 会在这里动态填入行 -->
-                    </tbody>
-                </table>
+                <div class="panel-head">
+                    <h2 class="panel-title">生长记录</h2>
+                    <span class="data-badge">模拟数据</span>
+                </div>
+
+                <!-- 筛选栏：控件只写结构，值由 JS 读取 -->
+                <form class="filter-bar" id="filter-form" autocomplete="off">
+                    <label class="filter-field">
+                        <span>生长阶段</span>
+                        <select id="filter-stage">
+                            <option value="">全部</option>
+                            <option value="发芽期">发芽期</option>
+                            <option value="开花期">开花期</option>
+                            <option value="结果期">结果期</option>
+                        </select>
+                    </label>
+                    <label class="filter-field">
+                        <span>起始日期</span>
+                        <input type="date" id="filter-date-from">
+                    </label>
+                    <label class="filter-field">
+                        <span>结束日期</span>
+                        <input type="date" id="filter-date-to">
+                    </label>
+                    <label class="filter-field">
+                        <span>最低株高</span>
+                        <input type="number" id="filter-height-min" min="0" step="1" placeholder="不限">
+                    </label>
+                    <button type="reset" class="btn-reset" id="filter-reset">重置</button>
+                </form>
+
+                <p class="result-count" id="result-count" role="status" aria-live="polite">显示全部记录</p>
+
+                <div class="table-wrap">
+                    <table class="records-table">
+                        <thead>
+                            <tr>
+                                <th>日期</th>
+                                <th>株高</th>
+                                <th>叶片</th>
+                                <th>生长阶段</th>
+                                <th>备注</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-body">
+                            <!-- JS 动态填入行；无结果时填入空状态提示 -->
+                        </tbody>
+                    </table>
+                </div>
             </article>
 
         </section>
 
     </main>
 
-    <!-- 加载顺序：图表库 → 数据填充 → 图表渲染（后者依赖前两者） -->
+    <!-- 加载顺序：数据 → 图表库 → 仪表盘 → 图表（后两者依赖前两者） -->
+    <script src="js/data.js"></script>
     <script src="js/vendor/echarts.min.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/chart.js"></script>
