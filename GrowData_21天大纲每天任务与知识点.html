@@ -1,0 +1,56 @@
+<h2 class="sr-only">GrowData 项目 21 天大纲，按五个阶段列出每天的任务与知识点，并标出已完成、下一步与待做的状态</h2>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.gd-wrap{font-family:var(--font-sans);color:var(--color-text-primary);max-width:680px}
+.gd-phase{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:12px;overflow:hidden}
+.gd-ph{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;justify-content:space-between;align-items:center;background:var(--color-background-secondary)}
+.gd-ph strong{font-size:14px;font-weight:500}
+.gd-ph span{font-size:12px;color:var(--color-text-secondary)}
+.gd-day{display:flex;gap:12px;padding:9px 14px;border-bottom:0.5px solid var(--color-border-tertiary);align-items:flex-start}
+.gd-day:last-child{border-bottom:none}
+.gd-badge{flex:0 0 36px;font-size:11px;font-weight:500;text-align:center;padding:2px 0;border-radius:6px;line-height:1.5}
+.gd-main{flex:1;min-width:0}
+.gd-task{font-size:13px;line-height:1.5}
+.gd-kp{font-size:11px;color:var(--color-text-secondary);line-height:1.5;margin-top:2px}
+.done{background:#EAF3DE;color:#3B6D11}
+.next{background:#FAEEDA;color:#854F0B}
+.todo{background:#F1EFE8;color:#5F5E5A}
+</style>
+<div class="gd-wrap">
+<div class="gd-phase">
+<div class="gd-ph"><strong>阶段一 · 做出能看的东西</strong><span>Day 1–4 · 已完成</span></div>
+<div class="gd-day"><span class="gd-badge done">D1</span><div class="gd-main"><div class="gd-task">确定功能与页面结构</div><div class="gd-kp">需求拆解 · 功能模块划分 · 页面信息架构</div></div></div>
+<div class="gd-day"><span class="gd-badge done">D2</span><div class="gd-main"><div class="gd-task">仪表盘页面</div><div class="gd-kp">HTML 语义化 · CSS Grid/Flexbox · CSS 变量令牌 · JS DOM 操作 · map() 渲染</div></div></div>
+<div class="gd-day"><span class="gd-badge done">D3</span><div class="gd-main"><div class="gd-task">表格与筛选</div><div class="gd-kp">表单控件 · addEventListener · filter() · state 状态 · render() 封装 · 空状态</div></div></div>
+<div class="gd-day"><span class="gd-badge done">D4</span><div class="gd-main"><div class="gd-task">ECharts 趋势图</div><div class="gd-kp">ECharts 初始化 · option 配置 · 坐标轴/图例 · 条件着色</div></div></div>
+</div>
+<div class="gd-phase">
+<div class="gd-ph"><strong>阶段二 · 接入数据库</strong><span>Day 5–8 · D5 完成，D6 起待做</span></div>
+<div class="gd-day"><span class="gd-badge done">D5</span><div class="gd-main"><div class="gd-task">MySQL 建表与 CSV 导入</div><div class="gd-kp">三表设计 · 主外键 · CREATE TABLE · LOAD DATA · JOIN · utf8mb4</div></div></div>
+<div class="gd-day"><span class="gd-badge next">D6</span><div class="gd-main"><div class="gd-task">Flask 连接 MySQL</div><div class="gd-kp">venv/pip · Flask 应用 · PyMySQL · config 配置 · GET /health · JSON 响应</div></div></div>
+<div class="gd-day"><span class="gd-badge todo">D7</span><div class="gd-main"><div class="gd-task">查询接口</div><div class="gd-kp">Flask 路由 · 参数化 SQL · WHERE · fetch()/async · 前后端数据对接</div></div></div>
+<div class="gd-day"><span class="gd-badge todo">D8</span><div class="gd-main"><div class="gd-task">增删改接口</div><div class="gd-kp">HTTP 方法 · POST/PUT/DELETE · INSERT/UPDATE/DELETE · 事务 · RESTful</div></div></div>
+</div>
+<div class="gd-phase">
+<div class="gd-ph"><strong>阶段三 · 完成数据管理</strong><span>Day 9–12 · 未开始</span></div>
+<div class="gd-day"><span class="gd-badge todo">D9</span><div class="gd-main"><div class="gd-task">批次管理</div><div class="gd-kp">一对多关系 · 批次 CRUD · 表单与下拉</div></div></div>
+<div class="gd-day"><span class="gd-badge todo">D10</span><div class="gd-main"><div class="gd-task">记录关联批次</div><div class="gd-kp">batch_id 外键 · 跨表写入 · 数据关联</div></div></div>
+<div class="gd-day"><span class="gd-badge todo">D11</span><div class="gd-main"><div class="gd-task">日期筛选与分页</div><div class="gd-kp">SQL 日期范围 · LIMIT/OFFSET · 后端筛选</div></div></div>
+<div class="gd-day"><span class="gd-badge todo">D12</span><div class="gd-main"><div class="gd-task">CSV 导入</div><div class="gd-kp">csv 模块 · 文件上传 · 数据校验 · 批量插入 · NASA POWER API</div></div></div>
+</div>
+<div class="gd-phase">
+<div class="gd-ph"><strong>阶段四 · 数据分析</strong><span>Day 13–17 · 未开始</span></div>
+<div class="gd-day"><span class="gd-badge todo">D13</span><div class="gd-main"><div class="gd-task">统计</div><div class="gd-kp">Pandas DataFrame · read_sql · mean/max/min · groupby 聚合</div></div></div>
+<div class="gd-day"><span class="gd-badge todo">D14</span><div class="gd-main"><div class="gd-task">生长趋势</div><div class="gd-kp">时间序列 · 差分/环比 · 生长曲线拟合</div></div></div>
+<div class="gd-day"><span class="gd-badge todo">D15</span><div class="gd-main"><div class="gd-task">环境分析</div><div class="gd-kp">pd.merge · 环境-生长对比 · 相关性</div></div></div>
+<div class="gd-day"><span class="gd-badge todo">D16</span><div class="gd-main"><div class="gd-task">数据质量检测</div><div class="gd-kp">缺失/重复/异常 · IQR/3σ · 范围校验 · 质检报告</div></div></div>
+<div class="gd-day"><span class="gd-badge todo">D17</span><div class="gd-main"><div class="gd-task">结果可视化</div><div class="gd-kp">图表选型 · ECharts 多系列 · 仪表盘整合</div></div></div>
+</div>
+<div class="gd-phase">
+<div class="gd-ph"><strong>阶段五 · 完善与交付</strong><span>Day 18–21 · 未开始</span></div>
+<div class="gd-day"><span class="gd-badge todo">D18</span><div class="gd-main"><div class="gd-task">完善 UI</div><div class="gd-kp">dashboard-design · 响应式 · 空/加载状态</div></div></div>
+<div class="gd-day"><span class="gd-badge todo">D19</span><div class="gd-main"><div class="gd-task">修复异常</div><div class="gd-kp">调试排查 · 边界情况 · 日志</div></div></div>
+<div class="gd-day"><span class="gd-badge todo">D20</span><div class="gd-main"><div class="gd-task">README 与文档</div><div class="gd-kp">使用说明 · 数据字典 · 架构说明</div></div></div>
+<div class="gd-day"><span class="gd-badge todo">D21</span><div class="gd-main"><div class="gd-task">演示、总结、记录不足</div><div class="gd-kp">验收逐条核对 · 演示脚本 · 复盘</div></div></div>
+</div>
+</div>
